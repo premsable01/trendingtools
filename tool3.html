@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f5f5f5;
+            margin: 0;
+        }
+
+        #calculator {
+            background-color: #333;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        #display {
+            background-color: #444;
+            color: #fff;
+            font-size: 2em;
+            padding: 10px;
+            text-align: right;
+        }
+
+        #buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        button {
+            background-color: #555;
+            border: none;
+            color: #fff;
+            font-size: 1.5em;
+            padding: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div id="calculator">
+    <div id="display">0</div>
+    <div id="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="appendSymbol('/')">/</button>
+        <button onclick="appendSymbol('*')">x</button>
+        <button onclick="backspace()">⌫</button>
+
+        <button onclick="appendDigit('7')">7</button>
+        <button onclick="appendDigit('8')">8</button>
+        <button onclick="appendDigit('9')">9</button>
+        <button onclick="appendSymbol('-')">-</button>
+
+        <button onclick="appendDigit('4')">4</button>
+        <button onclick="appendDigit('5')">5</button>
+        <button onclick="appendDigit('6')">6</button>
+        <button onclick="appendSymbol('+')">+</button>
+
+        <button onclick="appendDigit('1')">1</button>
+        <button onclick="appendDigit('2')">2</button>
+        <button onclick="appendDigit('3')">3</button>
+        <button onclick="calculate()">=</button>
+
+        <button onclick="appendDigit('0')">0</button>
+        <button onclick="appendDecimal()">.</button>
+    </div>
+</div>
+
+<script>
+    let displayValue = '0';
+
+    function updateDisplay() {
+        document.getElementById('display').innerText = displayValue;
+    }
+
+    function clearDisplay() {
+        displayValue = '0';
+        updateDisplay();
+    }
+
+    function appendSymbol(symbol) {
+        if (displayValue === '0') {
+            displayValue = symbol;
+        } else {
+            displayValue += symbol;
+        }
+        updateDisplay();
+    }
+
+    function appendDigit(digit) {
+        if (displayValue === '0') {
+            displayValue = digit;
+        } else {
+            displayValue += digit;
+        }
+        updateDisplay();
+    }
+
+    function appendDecimal() {
+        if (!displayValue.includes('.')) {
+            displayValue += '.';
+            updateDisplay();
+        }
+    }
+
+    function backspace() {
+        displayValue = displayValue.slice(0, -1);
+        if (displayValue === '') {
+            displayValue = '0';
+        }
+        updateDisplay();
+    }
+
+    function calculate() {
+        try {
+            displayValue = eval(displayValue).toString();
+            updateDisplay();
+        } catch (error) {
+            displayValue = 'Error';
+            updateDisplay();
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank IFSC Code Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        #ifscInput {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .button {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 15px 32px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        #bankDetails {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bank IFSC Code Checker</h1>
+        <input type="text" id="ifscInput" placeholder="Enter IFSC Code">
+        <br>
+        <button class="button" onclick="getBankDetails()">Check IFSC Code</button>
+        <div id="bankDetails"></div>
+    </div>
+
+    <script>
+        function getBankDetails() {
+            var ifscCode = document.getElementById('ifscInput').value;
+            var bankDetailsDiv = document.getElementById('bankDetails');
+            
+            if (ifscCode.trim() === '') {
+                alert('Please enter an IFSC code.');
+                return;
+            }
+
+            fetch('https://ifsc.razorpay.com/' + ifscCode)
+                .then(response => response.json())
+                .then(data => {
+                    if (data === 'Not Found') {
+                        bankDetailsDiv.innerHTML = '<p>Bank details not found for this IFSC code.</p>';
+                    } else {
+                        var bankDetailsHTML = '<h2>Bank Details</h2>';
+                        bankDetailsHTML += '<p><strong>Bank Name:</strong> ' + data.BANK + '</p>';
+                        bankDetailsHTML += '<p><strong>IFSC Code:</strong> ' + data.IFSC + '</p>';
+                        bankDetailsHTML += '<p><strong>Branch Name:</strong> ' + data.BRANCH + '</p>';
+                        bankDetailsHTML += '<p><strong>Address:</strong> ' + data.ADDRESS + '</p>';
+                        bankDetailsHTML += '<p><strong>City:</strong> ' + data.CITY + '</p>';
+                        bankDetailsHTML += '<p><strong>District:</strong> ' + data.DISTRICT + '</p>';
+                        bankDetailsHTML += '<p><strong>State:</strong> ' + data.STATE + '</p>';
+                        bankDetailsDiv.innerHTML = bankDetailsHTML;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    bankDetailsDiv.innerHTML = '<p>Error fetching bank details. Please try again later.</p>';
+                });
+        }
+    </script>
+</body>
+</html>

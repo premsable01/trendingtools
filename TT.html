@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<head>
+    <title>Trending Tools</title>
+    <style>
+        
+         *{
+            margin: 10;
+            padding: 10;
+            box-sizing: border-box;
+        }
+
+        
+        body {
+            background-image: url(myback2.jpeg);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        
+        header {
+            background-color: rgb(0, 0, 0);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .subline{
+            color: rgb(6, 97, 97);
+        }
+
+        .tools {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 50px;
+        }
+
+        .tool-box {
+            width: 300px;
+            height: 250px;
+            font-size: 18px;
+            background-color: #20c8d4;
+            text-align: center;
+            border-style: solid;
+            border-color: #000000;
+            border-width: 10xp; 
+            border-radius: 20px;
+            transition:width 2s,hight 2s,transform 2s;
+        }
+
+        .tool-box:hover{
+            height: 300px;
+            width: 300px;
+            transform:rotate(360deg);
+        }
+
+        .text-border{
+            color: #000000;
+        }
+
+        .button {
+            width: 80px;
+            height: 32px;
+            font-size: 19px;
+            background-color: red;
+            border-style: solid;
+            border-color: rgb(161, 11, 206);
+            border-width: 2px;
+
+        }
+        .about-contact {
+            
+            color: rgb(100, 15, 212);
+            padding: 0px;
+            text-align: center;
+        }
+
+        footer {
+            background-color: rgb(236, 206, 36);
+            padding: 0px;
+            text-align: center;       
+        }
+        
+    </style>
+</head>
+
+     <header>
+        <h1> Trending Tools </h1>
+     </header>
+
+        <h2 class="subline">Find the Best Tools for Your Needs</h2>
+    <div class="tools">
+        <div class="tool-box">
+            <h3>Tool 1</h3> <br>
+            <p class="text-border">Thumbnail Downloader</p>
+            <button class="button"><a href="tool1.html">Use</a></button>
+        </div>
+
+        <div class="tool-box">
+            <h3>Tool 2</h3> <br>
+            <p class="text-border">IFSC Code Checker</p>
+           <button class="button"><a href="tool2.html">Use</a></button>
+        </div>
+
+        <div class="tool-box">
+            <h3>Tool 3</h3> <br>
+            <p class="text-border">Calculator</p>
+            <button class="button"><a href="tool3.html">Use</a></button>
+        </div>
+
+        <div class="tool-box">
+            <h3>Tool 4</h3> <br>
+            <p class="text-border">Word And Character Counter</p>
+            <button class="button"><a href="tool4.html">Use</a></button>
+        </div>
+    </div>
+
+    <div class="about-contact">
+        <h2>About Us</h2>
+        <p>We are passionate about providing the best tools to our users.</p>
+        <h2>Contact Us</h2>
+        <p>trendingtool@gmail.com</p>
+    </div>
+
+    <footer>
+        <p>Owner:- Prem Sable & Vishal Sharma</p>
+    </footer>
+</body>
+</html>
